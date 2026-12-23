@@ -2,7 +2,8 @@
 
 python novinky.py            nové příspěvky pošle a uloží stav
 python novinky.py --nanecisto   jen vypíše, co by poslal, nic neposílá ani neukládá
-python novinky.py --ukazka      do každého kanálu pošle nejnovější příspěvek (zkouška webhooků)
+python novinky.py --ukazka      do každého kanálu pošle nejnovější příspěvek bez označení role
+python novinky.py --zkouska     v každém kanálu ověří označení role a zkušební zprávu hned smaže
 """
 import html
 import json
@@ -114,13 +115,16 @@ def patche(hra, stranek):
     return sorted(ven.values(), key=lambda p: p["cas"])
 
 
+# kanál: (tajná adresa, patička, barva, ID role, kterou zpráva označí, zdroj)
 KANALY = {
-    "poe2-novinky": ("WEBHOOK_POE2_NOVINKY", "Path of Exile 2 · novinka", 0xC8A15A,
+    "poe2-novinky": ("WEBHOOK_POE2_NOVINKY", "Path of Exile 2 · novinka", 0xC8A15A, "1585412818046292170",
                      lambda s: z_rss("https://store.steampowered.com/feeds/news/app/2694490")),
-    "poe2-patche": ("WEBHOOK_POE2_PATCHE", "Path of Exile 2 · patch", 0x8B2E2E, lambda s: patche(2, s)),
-    "poe1-novinky": ("WEBHOOK_POE1_NOVINKY", "Path of Exile 1 · novinka", 0xC8A15A,
+    "poe2-patche": ("WEBHOOK_POE2_PATCHE", "Path of Exile 2 · patch", 0x8B2E2E, "1585412900934262875",
+                    lambda s: patche(2, s)),
+    "poe1-novinky": ("WEBHOOK_POE1_NOVINKY", "Path of Exile 1 · novinka", 0xC8A15A, "1585412961332371598",
                      lambda s: z_rss("https://www.pathofexile.com/news/rss")),
-    "poe1-patche": ("WEBHOOK_POE1_PATCHE", "Path of Exile 1 · patch", 0x8B2E2E, lambda s: patche(1, s)),
+    "poe1-patche": ("WEBHOOK_POE1_PATCHE", "Path of Exile 1 · patch", 0x8B2E2E, "1585413024846454966",
+                    lambda s: patche(1, s)),
 }
 
 
@@ -140,19 +144,26 @@ def vyber_nove(prispevky, videno, ted):
     return poslat, preskocit
 
 
-def posli(webhook, p, paticka, barva):
+def zprava(p, paticka, barva, role=""):
+    """Tělo zprávy. Označit smí jen předanou roli, nic z textu GGG."""
     vlozka = {"title": p["nazev"][:250], "url": p["odkaz"], "description": p["text"], "color": barva,
               "footer": {"text": paticka}, "timestamp": p["cas"].astimezone(timezone.utc).isoformat()}
     if p["obrazek"]:
         vlozka["image"] = {"url": p["obrazek"]}
-    telo = json.dumps({"embeds": [vlozka], "allowed_mentions": {"parse": []}}).encode()
+    return {"content": f"<@&{role}>" if role else "", "embeds": [vlozka],
+            "allowed_mentions": {"parse": [], "roles": [role] if role else []}}
+
+
+def volej(webhook, telo=None, metoda="POST"):
+    data = json.dumps(telo).encode() if telo is not None else None
     for _ in range(4):
-        req = urllib.request.Request(webhook, data=telo, method="POST",
+        req = urllib.request.Request(webhook, data=data, method=metoda,
                                      headers={"Content-Type": "application/json", "User-Agent": AGENT})
         try:
-            with urllib.request.urlopen(req, timeout=30):
-                time.sleep(1)
-                return
+            with urllib.request.urlopen(req, timeout=30) as r:
+                obsah = r.read()
+            time.sleep(1)
+            return json.loads(obsah) if obsah else None
         except urllib.error.HTTPError as e:
             if e.code != 429:
                 raise RuntimeError(f"Discord odpověděl {e.code}") from None
@@ -160,17 +171,25 @@ def posli(webhook, p, paticka, barva):
     raise RuntimeError("Discord nás pořád brzdí")
 
 
+def zkouska_role(webhook, p, paticka, barva, role):
+    """Pošle zprávu s označením role, ověří ho podle odpovědi Discordu a zprávu hned smaže."""
+    odpoved = volej(webhook + "?wait=true", zprava(p, paticka, barva, role))
+    volej(f"{webhook}/messages/{odpoved['id']}", metoda="DELETE")
+    if odpoved.get("mention_roles") != [role]:
+        raise RuntimeError("Discord roli neoznačil")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    nanecisto, ukazka = "--nanecisto" in sys.argv, "--ukazka" in sys.argv
+    nanecisto, ukazka, zkouska = ("--" + x in sys.argv for x in ("nanecisto", "ukazka", "zkouska"))
     stav = json.loads(STAV.read_text(encoding="utf-8")) if STAV.exists() else {"kanaly": {}}
     ted, hlasit = datetime.now(timezone.utc), False
 
     def uloz():
-        if not (nanecisto or ukazka):
+        if not (nanecisto or ukazka or zkouska):
             STAV.write_text(json.dumps(stav, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    for jmeno, (promenna, paticka, barva, nacti) in KANALY.items():
+    for jmeno, (promenna, paticka, barva, role, nacti) in KANALY.items():
         webhook = os.environ.get(promenna, "").strip()
         if not webhook and not nanecisto:
             print(f"{jmeno}: webhook není nastavený, přeskakuji")
@@ -182,8 +201,12 @@ def main():
         k = stav["kanaly"].get(jmeno)
         try:
             if ukazka:
-                posli(webhook, nacti(20)[-1], paticka, barva)
+                volej(webhook, zprava(nacti(20)[-1], paticka, barva))
                 print(f"{jmeno}: ukázka odeslána")
+                continue
+            if zkouska:
+                zkouska_role(webhook, nacti(20)[-1], paticka, barva, role)
+                print(f"{jmeno}: označení role funguje, zkušební zpráva smazána")
                 continue
             # První běh jen uloží historii do hloubky, ať se pozdní odpověď ve starém vlákně nebere jako novinka.
             prispevky = nacti(3 if k else 40)
@@ -199,16 +222,14 @@ def main():
             for p in poslat[:MAX_NAJEDNOU]:
                 print(f"{jmeno}: {p['cas']:%d.%m. %H:%M} {p['nazev']} {p['odkaz']}")
                 if not nanecisto:
-                    posli(webhook, p, paticka, barva)
+                    volej(webhook, zprava(p, paticka, barva, role))
                 k["videno"][p["id"]] = zapis(p)
                 uloz()
             print(f"{jmeno}: nových {len(poslat)}")
             k["chyb"] = 0
         except Exception as e:  # výpadek jednoho zdroje nesmí zastavit ostatní
             print(f"{jmeno}: chyba {type(e).__name__}: {e}")
-            if ukazka:
-                hlasit = True
-            elif k is None:
+            if ukazka or zkouska or k is None:
                 hlasit = True
             elif k["chyb"] < CHYB_DO_HLASENI:
                 k["chyb"] += 1

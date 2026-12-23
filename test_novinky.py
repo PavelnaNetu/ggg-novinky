@@ -43,6 +43,21 @@ class Testy(unittest.TestCase):
         self.assertEqual([(x["id"], x["text"]) for x in jedna], [("10", "text 1")])
         self.assertEqual([x["id"] for x in dva], ["5"])
 
+    def test_oznaci_jen_svou_roli(self):
+        role = [k[3] for k in novinky.KANALY.values()]
+        self.assertEqual(len(set(role)), 4)
+        q = {"nazev": "@everyone", "odkaz": "https://x", "cas": TED, "text": "<@&1>", "obrazek": ""}
+        z = novinky.zprava(q, "p", 1, role[0])
+        self.assertEqual((z["content"], z["allowed_mentions"]), (f"<@&{role[0]}>", {"parse": [], "roles": [role[0]]}))
+        self.assertEqual(novinky.zprava(q, "p", 1)["allowed_mentions"], {"parse": [], "roles": []})
+
+    def test_zkouska_zpravu_smaze(self):
+        q = {"nazev": "A", "odkaz": "https://x", "cas": TED, "text": "", "obrazek": ""}
+        with mock.patch.object(novinky, "volej", side_effect=[{"id": "9", "mention_roles": []}, None]) as v:
+            with self.assertRaises(RuntimeError):
+                novinky.zkouska_role("https://w", q, "p", 1, "5")
+        self.assertEqual(v.call_args, mock.call("https://w/messages/9", metoda="DELETE"))
+
     def test_text(self):
         self.assertEqual(novinky.cisty_text("<p>Oprava *x*</p><ul><li><p>jedna</p></li><li>dva</li></ul>", 100),
                          "Oprava \\*x\\*\n• jedna\n• dva")

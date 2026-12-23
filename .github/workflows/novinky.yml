@@ -8,7 +8,7 @@ on:
       rezim:
         description: Co spustit
         type: choice
-        options: [bezne, nanecisto, ukazka]
+        options: [bezne, nanecisto, ukazka, zkouska]
         default: bezne
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
           WEBHOOK_POE1_PATCHE: ${{ secrets.WEBHOOK_POE1_PATCHE }}
         run: |
           case "$REZIM" in
-            nanecisto|ukazka) python3 novinky.py "--$REZIM" ;;
+            nanecisto|ukazka|zkouska) python3 novinky.py "--$REZIM" ;;
             *) python3 novinky.py ;;
           esac
       - name: Uložit stav

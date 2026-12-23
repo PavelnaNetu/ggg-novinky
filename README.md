@@ -11,8 +11,9 @@ Každých 15 minut zkontroluje oficiální příspěvky GGG a nové pošle do Di
 
 - Adresa webhooku je tajná: patří jen do Secrets, nikdy do souboru. Kdyby unikla, webhook v Discordu smaž a založ nový.
 - Kanál bez adresy se přeskočí. První běh nic nepošle, jen si zapamatuje, co už existuje (`stav.json`).
+- Každá zpráva označí roli svého kanálu (`PoE 2 patche` atd.), nic jiného označit nemůže. ID rolí jsou v `KANALY` v `novinky.py`.
 - Příspěvky starší než 3 dny se neposílají.
 - Když zdroj nebo Discord 2 hodiny nefunguje, běh jednou skončí chybou a GitHub pošle e-mail.
-- Ruční spuštění: Actions → Novinky GGG → Run workflow. `nanecisto` jen vypíše, `ukazka` pošle do každého kanálu nejnovější příspěvek.
+- Ruční spuštění: Actions → Novinky GGG → Run workflow. `nanecisto` jen vypíše, `ukazka` pošle do každého kanálu nejnovější příspěvek bez označení role, `zkouska` ověří označení role a zprávu hned smaže.
 
 Neoficiální projekt, s Grinding Gear Games není nijak spojený.
