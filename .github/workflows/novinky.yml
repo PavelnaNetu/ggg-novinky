@@ -1,0 +1,46 @@
+name: Novinky GGG
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      rezim:
+        description: Co spustit
+        type: choice
+        options: [bezne, nanecisto, ukazka]
+        default: bezne
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novinky
+
+jobs:
+  posli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q
+      - name: Poslat nové příspěvky
+        env:
+          REZIM: ${{ inputs.rezim }}
+          WEBHOOK_POE2_NOVINKY: ${{ secrets.WEBHOOK_POE2_NOVINKY }}
+          WEBHOOK_POE2_PATCHE: ${{ secrets.WEBHOOK_POE2_PATCHE }}
+          WEBHOOK_POE1_NOVINKY: ${{ secrets.WEBHOOK_POE1_NOVINKY }}
+          WEBHOOK_POE1_PATCHE: ${{ secrets.WEBHOOK_POE1_PATCHE }}
+        run: |
+          case "$REZIM" in
+            nanecisto|ukazka) python3 novinky.py "--$REZIM" ;;
+            *) python3 novinky.py ;;
+          esac
+      - name: Uložit stav
+        if: always()
+        run: |
+          [ -f stav.json ] || exit 0
+          git add stav.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Stav: odeslané příspěvky"
+          git push -q
