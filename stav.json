@@ -1,0 +1,385 @@
+{
+ "kanaly": {
+  "poe2-novinky": {
+   "chyb": 0,
+   "videno": {
+    "https://store.steampowered.com/news/app/2694490/view/561424071056687695": {
+     "nazev": "Path of Exile 2: Conquerors of Wraeclast Challenge Rewards",
+     "cas": "2026-12-10T21:51:09+00:00"
+    },
+    "https://store.steampowered.com/news/app/2694490/view/561424071056687754": {
+     "nazev": "Path of Exile 2: The Fall of Innocence - 1.0 Release Cinematic",
+     "cas": "2026-12-10T23:05:17+00:00"
+    },
+    "https://store.steampowered.com/news/app/2694490/view/561424071056687771": {
+     "nazev": "Path of Exile 2 Fully Releases Soon - What You Need to Know",
+     "cas": "2026-12-11T01:10:28+00:00"
+    },
+    "https://store.steampowered.com/news/app/2694490/view/561424071056688561": {
+     "nazev": "Path of Exile 2 Full Release - Mystery Box",
+     "cas": "2026-12-11T22:48:00+00:00"
+    },
+    "https://store.steampowered.com/news/app/2694490/view/561424071056688573": {
+     "nazev": "Path of Exile 2 Refer a Friend",
+     "cas": "2026-12-12T23:00:44+00:00"
+    },
+    "https://store.steampowered.com/news/app/2694490/view/561424071056688651": {
+     "nazev": "Path of Exile 2 1.0 Full Release is Here!",
+     "cas": "2026-12-13T03:26:58+00:00"
+    },
+    "https://store.steampowered.com/news/app/2694490/view/561424071056688756": {
+     "nazev": "958,000 Concurrent Players!",
+     "cas": "2026-12-14T03:14:48+00:00"
+    },
+    "https://store.steampowered.com/news/app/2694490/view/295712334915043786": {
+     "nazev": "Path of Exile 2 Full Release - What We Are Working On",
+     "cas": "2026-12-17T20:48:52+00:00"
+    },
+    "https://store.steampowered.com/news/app/2694490/view/295712334915043788": {
+     "nazev": "1.0 Loading Screens",
+     "cas": "2026-12-17T23:00:09+00:00"
+    },
+    "https://store.steampowered.com/news/app/2694490/view/295712334915044530": {
+     "nazev": "ExileCon 2026: Behind The Scenes",
+     "cas": "2026-12-20T20:07:38+00:00"
+    }
+   }
+  },
+  "poe2-patche": {
+   "chyb": 0,
+   "videno": {
+    "683": {
+     "nazev": "Content Update 1.0.0 — Path of Exile 2: Full Release",
+     "cas": "2026-12-08T01:14:23+00:00"
+    },
+    "1956": {
+     "nazev": "1.0.0 Hotfix",
+     "cas": "2026-12-11T21:08:58+00:00"
+    },
+    "2301": {
+     "nazev": "1.0.0 Hotfix 2",
+     "cas": "2026-12-12T00:33:27+00:00"
+    },
+    "2591": {
+     "nazev": "1.0.0 Hotfix 3",
+     "cas": "2026-12-12T04:37:07+00:00"
+    },
+    "2895": {
+     "nazev": "1.0.0 Hotfix 4",
+     "cas": "2026-12-12T08:01:19+00:00"
+    },
+    "2941": {
+     "nazev": "1.0.0 Hotfix 5",
+     "cas": "2026-12-12T08:31:08+00:00"
+    },
+    "4349": {
+     "nazev": "1.0.0 Hotfix 6",
+     "cas": "2026-12-13T01:06:54+00:00"
+    },
+    "4505": {
+     "nazev": "1.0.0 Hotfix 7",
+     "cas": "2026-12-13T03:16:09+00:00"
+    },
+    "6360": {
+     "nazev": "1.0.0 Hotfix 8",
+     "cas": "2026-12-13T23:36:28+00:00"
+    },
+    "7232": {
+     "nazev": "1.0.0 Hotfix 9",
+     "cas": "2026-12-14T09:07:37+00:00"
+    },
+    "8442": {
+     "nazev": "1.0.0b Patch Notes (restartless)",
+     "cas": "2026-12-14T20:35:49+00:00"
+    },
+    "8957": {
+     "nazev": "1.0.0b Hotfix",
+     "cas": "2026-12-15T01:20:59+00:00"
+    },
+    "9380": {
+     "nazev": "1.0.0b Hotfix 2",
+     "cas": "2026-12-15T07:20:37+00:00"
+    },
+    "10735": {
+     "nazev": "1.0.0b Hotfix 3",
+     "cas": "2026-12-15T22:27:02+00:00"
+    },
+    "12865": {
+     "nazev": "1.0.0c Patch Notes",
+     "cas": "2026-12-17T00:06:01+00:00"
+    },
+    "13080": {
+     "nazev": "1.0.0c Hotfix",
+     "cas": "2026-12-17T02:00:42+00:00"
+    },
+    "13417": {
+     "nazev": "1.0.0c Hotfix 2",
+     "cas": "2026-12-17T04:55:02+00:00"
+    },
+    "13854": {
+     "nazev": "1.0.0c Hotfix 3",
+     "cas": "2026-12-17T10:27:36+00:00"
+    },
+    "15301": {
+     "nazev": "1.0.0c Hotfix 4",
+     "cas": "2026-12-18T01:42:22+00:00"
+    },
+    "15409": {
+     "nazev": "1.0.0c Hotfix 5",
+     "cas": "2026-12-18T03:00:28+00:00"
+    },
+    "23389": {
+     "nazev": "1.0.1 Patch Notes",
+     "cas": "2026-12-23T04:21:09+00:00"
+    },
+    "23392": {
+     "nazev": "1.0.1 Patch Notes",
+     "cas": "2026-12-23T04:21:44+00:00"
+    },
+    "24252": {
+     "nazev": "1.0.1 Patch Notes",
+     "cas": "2026-12-23T20:34:25+00:00"
+    }
+   }
+  },
+  "poe1-novinky": {
+   "chyb": 0,
+   "videno": {
+    "https://www.pathofexile.com/forum/view-thread/4007904": {
+     "nazev": "The Last of the Druids Weekend Sale - Get One Free Mystery Box When You Spend Points",
+     "cas": "2026-09-25T00:10:46+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4009200": {
+     "nazev": "ExileCon 2026 Race Qualifier VODs",
+     "cas": "2026-10-01T19:39:04+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4009902": {
+     "nazev": "One Month until ExileCon 2026",
+     "cas": "2026-10-06T21:00:53+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4010618": {
+     "nazev": "Path of Exile 1 3.30 Expansion Timeline",
+     "cas": "2026-10-12T20:57:30+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4011176": {
+     "nazev": "Seasonal Halloween Microtransactions Are Now Available for Path of Exile 1 and Path of Exile 2!",
+     "cas": "2026-10-18T21:46:47+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4011562": {
+     "nazev": "Early Access Supporter Packs Leaving Soon",
+     "cas": "2026-10-22T23:15:25+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4011825": {
+     "nazev": "Two Weeks Until ExileCon 2026!",
+     "cas": "2026-10-25T19:40:24+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4012002": {
+     "nazev": "More ExileCon 2026 Merchandise",
+     "cas": "2026-10-27T21:01:00+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4012171": {
+     "nazev": "ExileCon 2026 Schedule and Information for Attendees",
+     "cas": "2026-10-29T22:26:31+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4012420": {
+     "nazev": "Play Path of Exile: Covens of Umbra on November 13 PST",
+     "cas": "2026-11-01T21:32:00+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4012492": {
+     "nazev": "ExileCon 2026 - House Rules and Event Streaming Code of Conduct",
+     "cas": "2026-11-02T20:48:34+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4012689": {
+     "nazev": "ExileCon 2026 Twitch Drops",
+     "cas": "2026-11-05T19:52:47+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4012701": {
+     "nazev": "One Day Until ExileCon 2026!",
+     "cas": "2026-11-05T21:57:27+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4012710": {
+     "nazev": "ExileCon 2026 Announcements",
+     "cas": "2026-11-06T22:45:00+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4013519": {
+     "nazev": "Reliquarian Ascendancy in Path of Exile: Covens of Umbra",
+     "cas": "2026-11-09T21:53:53+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4013527": {
+     "nazev": "Path of Exile 1: Covens of Umbra FAQ",
+     "cas": "2026-11-09T23:25:30+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4013701": {
+     "nazev": "New Uniques in Path of Exile 1: Covens of Umbra",
+     "cas": "2026-11-11T01:19:16+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4013858": {
+     "nazev": "Pinnacle Viscera in Path of Exile 1: Covens of Umbra",
+     "cas": "2026-11-11T20:02:28+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4013898": {
+     "nazev": "New and Changed Gems in Path of Exile 1: Covens of Umbra",
+     "cas": "2026-11-11T22:38:58+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4013923": {
+     "nazev": "Path of Exile: Covens of Umbra Item Filter Information",
+     "cas": "2026-11-12T00:16:42+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4014066": {
+     "nazev": "Path of Exile 1: Covens of Umbra Twitch Drops",
+     "cas": "2026-11-12T21:39:29+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4014080": {
+     "nazev": "The Putrid Seed Jewel in Path of Exile 1: Covens of Umbra",
+     "cas": "2026-11-12T22:43:19+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4014085": {
+     "nazev": "Path of Exile 1: Covens of Umbra Launches Soon",
+     "cas": "2026-11-12T23:36:17+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4014108": {
+     "nazev": "Path of Exile 1: Covens of Umbra Challenge Rewards",
+     "cas": "2026-11-13T01:29:20+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4014263": {
+     "nazev": "Covens of Umbra - Live Updates 🔴",
+     "cas": "2026-11-13T19:07:06+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4015561": {
+     "nazev": "Path of Exile: Covens of Umbra - What We’re Working On",
+     "cas": "2026-11-15T23:32:51+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4015729": {
+     "nazev": "What We’re Working On: Endgame",
+     "cas": "2026-11-16T07:26:23+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4016267": {
+     "nazev": "Thread Difficulty and League Mechanic Changes",
+     "cas": "2026-11-17T06:42:49+00:00"
+    },
+    "https://www.pathofexile.com/forum/view-thread/4016748": {
+     "nazev": "Improvements to Core Item Drops",
+     "cas": "2026-11-18T03:11:12+00:00"
+    }
+   }
+  },
+  "poe1-patche": {
+   "chyb": 0,
+   "videno": {
+    "3997633": {
+     "nazev": "3.29.3 Hotfix 3",
+     "cas": "2026-08-16T19:56:14-07:00"
+    },
+    "3999213": {
+     "nazev": "3.29.3 Hotfix 4",
+     "cas": "2026-08-24T01:10:03-07:00"
+    },
+    "3999365": {
+     "nazev": "3.29.3 Hotfix 5",
+     "cas": "2026-08-24T17:42:45-07:00"
+    },
+    "3999550": {
+     "nazev": "3.29.3 Hotfix 6",
+     "cas": "2026-08-25T18:18:09-07:00"
+    },
+    "3999706": {
+     "nazev": "Server Maintenance",
+     "cas": "2026-08-26T18:10:09-07:00"
+    },
+    "4000431": {
+     "nazev": "3.29.3 Hotfix 7",
+     "cas": "2026-08-30T16:56:21-07:00"
+    },
+    "4001117": {
+     "nazev": "3.29.3b Patch Notes",
+     "cas": "2026-09-04T10:30:00-07:00"
+    },
+    "4002803": {
+     "nazev": "Server Maintenance",
+     "cas": "2026-09-07T19:07:13-07:00"
+    },
+    "4012720": {
+     "nazev": "3.29.3c Patch Notes",
+     "cas": "2026-11-05T17:32:39-08:00"
+    },
+    "4013354": {
+     "nazev": "3.29.3c Hotfix",
+     "cas": "2026-11-08T19:23:30-08:00"
+    },
+    "4013659": {
+     "nazev": "3.29.3d Patch Notes",
+     "cas": "2026-11-10T15:30:00-08:00"
+    },
+    "4013680": {
+     "nazev": "Content Update 3.30.0 — Path of Exile: Covens of Umbra",
+     "cas": "2026-11-10T15:40:59-08:00"
+    },
+    "4014378": {
+     "nazev": "3.30.0 Hotfix",
+     "cas": "2026-11-13T14:09:58-08:00"
+    },
+    "4014442": {
+     "nazev": "3.30.0 Hotfix 2",
+     "cas": "2026-11-13T16:08:54-08:00"
+    },
+    "4014475": {
+     "nazev": "3.30.0 Hotfix 3",
+     "cas": "2026-11-13T17:19:54-08:00"
+    },
+    "4014963": {
+     "nazev": "3.30.0b Patch Notes (restartless)",
+     "cas": "2026-11-14T16:48:31-08:00"
+    },
+    "4015085": {
+     "nazev": "3.30.0b Hotfix",
+     "cas": "2026-11-14T21:10:35-08:00"
+    },
+    "4015564": {
+     "nazev": "3.30.0b Hotfix 2",
+     "cas": "2026-11-15T15:39:05-08:00"
+    },
+    "4015683": {
+     "nazev": "3.30.0b Hotfix 3",
+     "cas": "2026-11-15T21:07:34-08:00"
+    },
+    "4016174": {
+     "nazev": "3.30.0b Hotfix 4",
+     "cas": "2026-11-16T17:43:39-08:00"
+    },
+    "4017172": {
+     "nazev": "3.30.0c Patch Notes",
+     "cas": "2026-11-18T13:33:40-08:00"
+    },
+    "4017726": {
+     "nazev": "3.30.0d Patch Notes",
+     "cas": "2026-11-19T13:32:37-08:00"
+    },
+    "4017837": {
+     "nazev": "3.30.0d Hotfix",
+     "cas": "2026-11-19T16:58:06-08:00"
+    },
+    "4017887": {
+     "nazev": "3.30.0d Hotfix 2",
+     "cas": "2026-11-19T19:30:05-08:00"
+    },
+    "4019056": {
+     "nazev": "3.30.0d Hotfix 3",
+     "cas": "2026-11-22T15:44:19-08:00"
+    },
+    "4021247": {
+     "nazev": "3.30.0e Patch Notes",
+     "cas": "2026-11-29T15:27:23-08:00"
+    },
+    "4023682": {
+     "nazev": "3.30.0f Patch Notes",
+     "cas": "2026-12-10T22:30:54-08:00"
+    },
+    "4023814": {
+     "nazev": "3.30.0f Hotfix",
+     "cas": "2026-12-11T05:44:31-08:00"
+    }
+   }
+  }
+ },
+ "mesic": "2026-12"
+}
