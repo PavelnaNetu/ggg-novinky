@@ -45,7 +45,8 @@ class Testy(unittest.TestCase):
 
     def test_oznaci_jen_svou_roli(self):
         role = [k[3] for k in novinky.KANALY.values()]
-        self.assertEqual(len(set(role)), 4)
+        self.assertEqual(len(set(role)), len(novinky.KANALY))
+        self.assertTrue(all(r.isdigit() for r in role))
         q = {"nazev": "@everyone", "odkaz": "https://x", "cas": TED, "text": "<@&1>", "obrazek": ""}
         z = novinky.zprava(q, "p", 1, role[0])
         self.assertEqual((z["content"], z["allowed_mentions"]), (f"<@&{role[0]}>", {"parse": [], "roles": [role[0]]}))
@@ -57,6 +58,35 @@ class Testy(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 novinky.zkouska_role("https://w", q, "p", 1, "5")
         self.assertEqual(v.call_args, mock.call("https://w/messages/9", metoda="DELETE"))
+
+    def test_videa(self):
+        feed = b"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"><title>Videos</title>
+        <entry><yt:videoId>bbb</yt:videoId><title>Druh\xc3\xa9 &amp; nov\xc3\xa9</title><published>2026-12-11T18:26:52+00:00</published></entry>
+        <entry><yt:videoId>aaa</yt:videoId><title>Prvn\xc3\xad</title><published>2026-12-10T07:00:00+00:00</published></entry></feed>"""
+        with mock.patch.object(novinky, "stahni", lambda url: feed):
+            v = novinky.z_youtube("UULF")
+        self.assertEqual([(x["id"], x["nazev"]) for x in v], [("aaa", "První"), ("bbb", "Druhé & nové")])
+        tlacitko = novinky.zprava(v[1], "p", 1)["components"][0]["components"][0]
+        self.assertEqual((tlacitko["style"], tlacitko["url"]), (5, "https://www.youtube.com/watch?v=bbb"))
+        self.assertNotIn("components", novinky.zprava(dict(v[1], tlacitko=""), "p", 1))
+
+    def test_jen_jeden_kanal(self):
+        volano = []
+        kanaly = {j: ("NENI", "p", 1, "5", lambda s, j=j: volano.append(j) or [p(j, j, 1)]) for j in ("a", "b")}
+        with mock.patch.object(novinky, "KANALY", kanaly), mock.patch("builtins.print"), mock.patch.object(novinky.sys, "stdout"):
+            with mock.patch.object(novinky.sys, "argv", ["x", "--nanecisto", "--kanal=b"]):
+                self.assertEqual(novinky.main(), 0)
+            with mock.patch.object(novinky.sys, "argv", ["x", "--nanecisto", "--kanal=c"]):
+                self.assertEqual(novinky.main(), 1)
+        self.assertEqual(volano, ["b"])
+
+    def test_tlacitko_potrebuje_parametr(self):
+        with mock.patch("urllib.request.urlopen") as u, mock.patch("time.sleep"):
+            u.return_value.__enter__.return_value.read.return_value = b""
+            for adresa, telo in (("https://w", {"components": []}), ("https://w?wait=true", {"components": []}), ("https://w", {})):
+                novinky.volej(adresa, telo)
+        self.assertEqual([c.args[0].full_url for c in u.call_args_list],
+                         ["https://w?with_components=true", "https://w?wait=true&with_components=true", "https://w"])
 
     def test_text(self):
         self.assertEqual(novinky.cisty_text("<p>Oprava *x*</p><ul><li><p>jedna</p></li><li>dva</li></ul>", 100),

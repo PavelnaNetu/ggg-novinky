@@ -1,9 +1,10 @@
-"""Posílá nové příspěvky GGG do Discordu přes webhooky. Bez knihoven, stačí Python 3.10+.
+"""Posílá nové příspěvky GGG a nová videa kanálu Pavel na Netu do Discordu přes webhooky. Bez knihoven, stačí Python 3.10+.
 
 python novinky.py            nové příspěvky pošle a uloží stav
 python novinky.py --nanecisto   jen vypíše, co by poslal, nic neposílá ani neukládá
 python novinky.py --ukazka      do každého kanálu pošle nejnovější příspěvek bez označení role
 python novinky.py --zkouska     v každém kanálu ověří označení role a zkušební zprávu hned smaže
+S --kanal=yt-videa pracuje jen s jedním kanálem.
 """
 import html
 import json
@@ -74,6 +75,21 @@ def z_rss(url):
     return sorted(ven, key=lambda p: p["cas"])
 
 
+def z_youtube(seznam):
+    """Videa z veřejného seznamu na YouTube, od nejstaršího. Seznam UULF… má jen dlouhá videa, bez Shorts a streamů."""
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+    ven = []
+    for v in ET.fromstring(stahni("https://www.youtube.com/feeds/videos.xml?playlist_id=" + seznam)).iterfind("a:entry", ns):
+        klic = v.findtext("yt:videoId", namespaces=ns)
+        ven.append({"id": klic, "nazev": v.findtext("a:title", "", ns).strip(),
+                    "odkaz": f"https://www.youtube.com/watch?v={klic}",
+                    "cas": datetime.fromisoformat(v.findtext("a:published", namespaces=ns)), "text": "",
+                    "obrazek": f"https://i.ytimg.com/vi/{klic}/maxresdefault.jpg", "tlacitko": "Otevři video!"})
+    if not ven:
+        raise ValueError("zdroj je prázdný")
+    return sorted(ven, key=lambda p: p["cas"])
+
+
 _aktivita = {}
 
 
@@ -125,6 +141,8 @@ KANALY = {
                      lambda s: z_rss("https://www.pathofexile.com/news/rss")),
     "poe1-patche": ("WEBHOOK_POE1_PATCHE", "Path of Exile 1 · patch", 0x8B2E2E, "1585413024846454966",
                     lambda s: patche(1, s)),
+    "yt-videa": ("WEBHOOK_YT_VIDEA", "Pavel na Netu · nové video", 0x4BD47B, "1585348663243440210",
+                 lambda s: z_youtube("UULFiSamxjASqvEcwABhi1JXsw")),
 }
 
 
@@ -150,12 +168,17 @@ def zprava(p, paticka, barva, role=""):
               "footer": {"text": paticka}, "timestamp": p["cas"].astimezone(timezone.utc).isoformat()}
     if p["obrazek"]:
         vlozka["image"] = {"url": p["obrazek"]}
-    return {"content": f"<@&{role}>" if role else "", "embeds": [vlozka],
-            "allowed_mentions": {"parse": [], "roles": [role] if role else []}}
+    ven = {"content": f"<@&{role}>" if role else "", "embeds": [vlozka],
+           "allowed_mentions": {"parse": [], "roles": [role] if role else []}}
+    if p.get("tlacitko"):
+        ven["components"] = [{"type": 1, "components": [{"type": 2, "style": 5, "label": p["tlacitko"], "url": p["odkaz"]}]}]
+    return ven
 
 
 def volej(webhook, telo=None, metoda="POST"):
     data = json.dumps(telo).encode() if telo is not None else None
+    if telo and "components" in telo:  # bez tohohle Discord tlačítko z ručně založeného webhooku zahodí
+        webhook += ("&" if "?" in webhook else "?") + "with_components=true"
     for _ in range(4):
         req = urllib.request.Request(webhook, data=data, method=metoda,
                                      headers={"Content-Type": "application/json", "User-Agent": AGENT})
@@ -184,12 +207,18 @@ def main():
     nanecisto, ukazka, zkouska = ("--" + x in sys.argv for x in ("nanecisto", "ukazka", "zkouska"))
     stav = json.loads(STAV.read_text(encoding="utf-8")) if STAV.exists() else {"kanaly": {}}
     ted, hlasit = datetime.now(timezone.utc), False
+    jen = next((a[8:] for a in sys.argv if a.startswith("--kanal=")), "")
+    if jen and jen not in KANALY:
+        print(f"Neznámý kanál, na výběr: {', '.join(KANALY)}")
+        return 1
 
     def uloz():
         if not (nanecisto or ukazka or zkouska):
             STAV.write_text(json.dumps(stav, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     for jmeno, (promenna, paticka, barva, role, nacti) in KANALY.items():
+        if jen and jmeno != jen:
+            continue
         webhook = os.environ.get(promenna, "").strip()
         if not webhook and not nanecisto:
             print(f"{jmeno}: webhook není nastavený, přeskakuji")

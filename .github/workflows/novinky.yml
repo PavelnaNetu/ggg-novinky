@@ -10,6 +10,9 @@ on:
         type: choice
         options: [bezne, nanecisto, ukazka, zkouska]
         default: bezne
+      kanal:
+        description: Jen jeden kanál (třeba yt-videa), prázdné = všechny
+        default: ""
 
 permissions:
   contents: write
@@ -27,14 +30,16 @@ jobs:
       - name: Poslat nové příspěvky
         env:
           REZIM: ${{ inputs.rezim }}
+          KANAL: ${{ inputs.kanal }}
           WEBHOOK_POE2_NOVINKY: ${{ secrets.WEBHOOK_POE2_NOVINKY }}
           WEBHOOK_POE2_PATCHE: ${{ secrets.WEBHOOK_POE2_PATCHE }}
           WEBHOOK_POE1_NOVINKY: ${{ secrets.WEBHOOK_POE1_NOVINKY }}
           WEBHOOK_POE1_PATCHE: ${{ secrets.WEBHOOK_POE1_PATCHE }}
+          WEBHOOK_YT_VIDEA: ${{ secrets.WEBHOOK_YT_VIDEA }}
         run: |
           case "$REZIM" in
-            nanecisto|ukazka|zkouska) python3 novinky.py "--$REZIM" ;;
-            *) python3 novinky.py ;;
+            nanecisto|ukazka|zkouska) python3 novinky.py "--$REZIM" ${KANAL:+"--kanal=$KANAL"} ;;
+            *) python3 novinky.py ${KANAL:+"--kanal=$KANAL"} ;;
           esac
       - name: Uložit stav
         if: always()
