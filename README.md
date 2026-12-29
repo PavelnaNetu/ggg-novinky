@@ -19,3 +19,10 @@ Každých 15 minut zkontroluje oficiální příspěvky GGG a nová videa kanál
 - Spouští ho cron-job.org přes `workflow_dispatch`, plánovač GitHubu je jen záloha, chodí s několikahodinovým zpožděním.
 
 Neoficiální projekt, s Grinding Gear Games není nijak spojený.
+
+## Novinky z webu
+Nové nástroje a větší vylepšení na [exilebench.com](https://exilebench.com) jdou do kanálu `web-updates`. Nic se neposílá samo:
+1. Text podle `web/SABLONA.md` ulož jako `web/<jméno>.md`. `Upozornit: ano` označí roli `ExileBench`, jen u nového nástroje.
+2. Po nasazení webu: Actions → Novinka z webu → Run workflow, jméno textu a `poslat`. `nanecisto` ho jen vypíše, `zkouska` pošle a hned smaže. Každé `poslat` pošle zprávu znovu.
+
+Tajná adresa: `WEBHOOK_WEB_UPDATES`.

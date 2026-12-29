@@ -1,0 +1,33 @@
+name: Novinka z webu
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: Jméno souboru ve složce web bez .md, třeba item-regex
+        required: true
+      rezim:
+        description: nanecisto jen vypíše, zkouska pošle a hned smaže, poslat pošle doopravdy
+        type: choice
+        options: [nanecisto, zkouska, poslat]
+        default: nanecisto
+
+permissions:
+  contents: read
+
+jobs:
+  posli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest -q
+      - env:
+          TEXT: ${{ inputs.text }}
+          REZIM: ${{ inputs.rezim }}
+          WEBHOOK_WEB_UPDATES: ${{ secrets.WEBHOOK_WEB_UPDATES }}
+        run: |
+          case "$REZIM" in
+            nanecisto|zkouska) python3 web.py "$TEXT" "--$REZIM" ;;
+            poslat) python3 web.py "$TEXT" ;;
+          esac
