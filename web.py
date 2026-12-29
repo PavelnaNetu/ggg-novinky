@@ -15,7 +15,7 @@ import novinky
 
 TEXTY = Path(__file__).with_name("web")
 WEB = "https://exilebench.com"
-ROLE = "1585349277901656115"   # role ExileBench, není tajná
+ROLE = "1587275596050866306"   # role ExileBench Web, není tajná
 BARVA = 0xC8A15A
 MAX_NADPIS, MAX_POPIS, MAX_CELKEM = 256, 4096, 6000   # limity Discordu
 
@@ -52,7 +52,7 @@ def main():
     oznacit, *zbytek = z_textu((TEXTY / f"{jmeno}.md").read_text(encoding="utf-8"))
     telo = zprava(oznacit and not zkouska, *zbytek)
     if nanecisto:
-        print("Označí roli ExileBench" if oznacit else "Nikoho neoznačí")
+        print("Označí roli ExileBench Web" if oznacit else "Nikoho neoznačí")
         for v in telo["embeds"]:
             print(f"\n=== {v['title']}\n{v['description']}")
         return
