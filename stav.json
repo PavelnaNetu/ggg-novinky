@@ -183,6 +183,10 @@
     "35082": {
      "nazev": "1.0.1 Hotfix 8",
      "cas": "2026-12-30T03:43:17+00:00"
+    },
+    "36526": {
+     "nazev": "1.0.1 Hotfix 9",
+     "cas": "2026-12-31T03:29:10+00:00"
     }
    }
   },
@@ -425,7 +429,7 @@
    }
   },
   "yt-videa": {
-   "chyb": 2,
+   "chyb": 3,
    "videno": {
     "VshLLqs4MMM": {
      "nazev": "PoE 2 0.5.5 – Všechno, co musíš vědět + TOP startery",
